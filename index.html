@@ -1,1 +1,529 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>Mozgol Shop | خرید اکانت پریمیوم ماینکرفت با ضمانت</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
 
+    body {
+      font-family: 'Segoe UI', Tahoma, 'Vazirmatn', sans-serif;
+      background: #0a1308;
+      color: #eaf7d3;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* انیمیشن پس‌زمینه */
+    .bg-particles {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      opacity: 0.08;
+      background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="20" cy="30" r="4" fill="%23b7e778"/><circle cx="80" cy="70" r="6" fill="%23f7e358"/><circle cx="50" cy="10" r="3" fill="%23b7e778"/></svg>');
+      background-size: 200px;
+      animation: floatBg 30s linear infinite;
+    }
+
+    @keyframes floatBg {
+      0% { background-position: 0 0; }
+      100% { background-position: 200px 200px; }
+    }
+
+    /* هدر */
+    header {
+      background: rgba(12, 22, 10, 0.95);
+      backdrop-filter: blur(20px);
+      border-bottom: 2px solid #f7e358;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.7);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      padding: 12px 0;
+    }
+
+    .logo {
+      font-size: 2.2rem;
+      font-weight: 900;
+      background: linear-gradient(45deg, #b7e778, #f9e84b);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .logo i {
+      -webkit-text-fill-color: #f7e358;
+      filter: drop-shadow(0 0 15px #a0d82c);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 25px;
+      align-items: center;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: #d6f0b5;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1.05rem;
+      transition: 0.3s;
+      padding: 5px 0;
+      border-bottom: 2px solid transparent;
+    }
+
+    .nav-links a:hover {
+      color: #f9e84b;
+      border-bottom-color: #b7e778;
+    }
+
+    .cart-btn {
+      background: #f9e84b;
+      color: #0f1a0e;
+      padding: 10px 22px;
+      border-radius: 30px;
+      font-weight: bold;
+      cursor: pointer;
+      border: none;
+      transition: 0.3s;
+    }
+
+    .cart-btn:hover {
+      background: #b7e778;
+      box-shadow: 0 0 30px #8bc34a;
+    }
+
+    /* هیرو */
+    .hero {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      margin: 30px 0 50px;
+      background: linear-gradient(135deg, #1b3019 0%, #0a1b07 100%);
+      border-radius: 70px 20px 70px 20px;
+      padding: 35px 45px;
+      border: 1px solid #f7e358;
+      box-shadow: 0 30px 60px rgba(183, 231, 120, 0.2);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: -50px;
+      right: -50px;
+      width: 200px;
+      height: 200px;
+      background: radial-gradient(circle, #f9e84b33 0%, transparent 70%);
+      border-radius: 50%;
+    }
+
+    .hero-text h1 {
+      font-size: 3.5rem;
+      font-weight: 900;
+      color: #f9e84b;
+      text-shadow: 0 0 30px #7ba82c;
+    }
+
+    .hero-text p {
+      font-size: 1.4rem;
+      margin: 15px 0 25px;
+    }
+
+    .timer-box {
+      background: #1f321a;
+      display: inline-flex;
+      align-items: center;
+      gap: 15px;
+      padding: 10px 25px;
+      border-radius: 40px;
+      margin: 15px 0;
+      border: 1px dashed #f7e358;
+    }
+
+    .timer-box span {
+      font-size: 1.8rem;
+      font-weight: bold;
+      color: #f9e84b;
+    }
+
+    .btn {
+      background: #b7e778;
+      padding: 15px 40px;
+      border-radius: 50px;
+      font-weight: bold;
+      font-size: 1.3rem;
+      color: #0f1a0e;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      transition: 0.3s;
+      box-shadow: 0 15px 25px #3b5a2b;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background: #f9e84b;
+      transform: translateY(-5px);
+    }
+
+    .hero-icon {
+      font-size: 9rem;
+      color: #f7e358;
+      filter: drop-shadow(0 0 40px #6a9e3a);
+    }
+
+    /* محصولات */
+    .section-title {
+      text-align: center;
+      font-size: 2.5rem;
+      margin: 60px 0 30px;
+      color: #f9e84b;
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 30px;
+    }
+
+    .product-card {
+      background: #152613;
+      border: 2px solid #44732b;
+      border-radius: 40px;
+      padding: 30px 20px;
+      text-align: center;
+      transition: 0.4s;
+      position: relative;
+    }
+
+    .product-card:hover {
+      border-color: #f7e358;
+      box-shadow: 0 25px 45px #b5ff4e40;
+      transform: translateY(-12px);
+    }
+
+    .badge {
+      position: absolute;
+      top: 15px;
+      left: 15px;
+      background: #f7e358;
+      color: #0f1a0e;
+      padding: 5px 15px;
+      border-radius: 20px;
+      font-weight: bold;
+      font-size: 0.9rem;
+    }
+
+    .product-icon {
+      font-size: 4rem;
+      color: #f9e84b;
+      margin: 10px 0;
+    }
+
+    .price {
+      font-size: 2.2rem;
+      font-weight: bold;
+      color: #f9e84b;
+    }
+
+    .buy-btn {
+      background: #f7e358;
+      border: none;
+      padding: 12px 25px;
+      border-radius: 30px;
+      font-weight: bold;
+      margin-top: 15px;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    /* سوالات متداول */
+    .faq {
+      margin: 70px 0;
+    }
+
+    .faq-item {
+      background: #1a2b14;
+      border: 1px solid #b7e778;
+      border-radius: 20px;
+      margin: 15px 0;
+      padding: 15px 25px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .faq-item:hover {
+      background: #2a3f21;
+    }
+
+    .faq-question {
+      font-weight: bold;
+      font-size: 1.3rem;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: 0.4s;
+      color: #c3e0a1;
+    }
+
+    .faq-item.active .faq-answer {
+      max-height: 200px;
+      margin-top: 15px;
+    }
+
+    /* نظرات */
+    .testimonials {
+      display: flex;
+      gap: 25px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin: 50px 0;
+    }
+
+    .testimonial-card {
+      background: #1f321a;
+      border-radius: 30px;
+      padding: 25px;
+      flex: 1 1 280px;
+      border-right: 5px solid #f7e358;
+    }
+
+    .stars i {
+      color: #f9e84b;
+    }
+
+    /* فوتر */
+    footer {
+      background: #0b1308;
+      border-top: 3px solid #f7e358;
+      padding: 40px 0 20px;
+      margin-top: 50px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 30px;
+    }
+
+    .footer-col i {
+      color: #b7e778;
+      margin-left: 8px;
+    }
+
+    @media (max-width: 768px) {
+      .hero {
+        flex-direction: column;
+        text-align: center;
+      }
+      .nav-links {
+        justify-content: center;
+        margin-top: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-particles"></div>
+  <header>
+    <div class="container">
+      <nav>
+        <div class="logo"><i class="fas fa-crown"></i> Mozgol.shop</div>
+        <ul class="nav-links">
+          <li><a href="#home">خانه</a></li>
+          <li><a href="#products">محصولات</a></li>
+          <li><a href="#faq">سوالات</a></li>
+          <li><a href="#contact">تماس</a></li>
+          <li><button class="cart-btn"><i class="fas fa-shopping-cart"></i> سبد (۰)</button></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero + تایمر تخفیف -->
+    <section class="hero" id="home">
+      <div class="hero-text">
+        <h1>⚡ اکانت پریمیوم ماینکرفت</h1>
+        <p>جاوا و بدراک • تحویل فوری • پشتیبانی همیشگی</p>
+        <div class="timer-box">
+          <i class="fas fa-clock"></i>
+          <span id="countdown">۰۲:۱۴:۳۸</span>
+          <small>تا پایان تخفیف ویژه</small>
+        </div>
+        <br>
+        <a href="#products" class="btn"><i class="fas fa-shopping-bag"></i> مشاهده و خرید</a>
+      </div>
+      <div class="hero-icon"><i class="fas fa-gamepad"></i></div>
+    </section>
+
+    <!-- محصولات -->
+    <h2 class="section-title" id="products">🛍️ پرفروش‌ترین اکانت‌ها</h2>
+    <div class="products-grid">
+      <div class="product-card">
+        <span class="badge">پرطرفدار</span>
+        <div class="product-icon"><i class="fas fa-pickaxe"></i></div>
+        <h3>Minecraft Java</h3>
+        <p>دسترسی دائمی + تغییر نام</p>
+        <div class="price">۲۴۹,۰۰۰ تومان</div>
+        <button class="buy-btn">افزودن به سبد</button>
+      </div>
+      <div class="product-card">
+        <span class="badge">جدید</span>
+        <div class="product-icon"><i class="fas fa-dragon"></i></div>
+        <h3>Java + Bedrock</h3>
+        <p>هردو نسخه با یک اکانت</p>
+        <div class="price">۴۴۹,۰۰۰ تومان</div>
+        <button class="buy-btn">افزودن به سبد</button>
+      </div>
+      <div class="product-card">
+        <div class="product-icon"><i class="fas fa-gem"></i></div>
+        <h3>VIP Ultimte</h3>
+        <p>ماینکوین هدیه + رنک ویژه</p>
+        <div class="price">۶۹۹,۰۰۰ تومان</div>
+        <button class="buy-btn">افزودن به سبد</button>
+      </div>
+    </div>
+
+    <!-- ویژگی ها -->
+    <div style="display:flex; gap:20px; flex-wrap:wrap; justify-content:center; margin:60px 0;">
+      <div style="background:#1b3019; padding:25px; border-radius:25px; text-align:center; min-width:180px;"><i class="fas fa-shield-alt" style="font-size:2.5rem; color:#f7e358;"></i><h4>ضمانت ۷ روزه</h4></div>
+      <div style="background:#1b3019; padding:25px; border-radius:25px; text-align:center; min-width:180px;"><i class="fas fa-bolt" style="font-size:2.5rem; color:#f7e358;"></i><h4>تحویل آنی</h4></div>
+      <div style="background:#1b3019; padding:25px; border-radius:25px; text-align:center; min-width:180px;"><i class="fas fa-headset" style="font-size:2.5rem; color:#f7e358;"></i><h4>پشتیبانی ۲۴/۷</h4></div>
+    </div>
+
+    <!-- سوالات متداول -->
+    <div class="faq" id="faq">
+      <h2 class="section-title">❓ سوالات متداول</h2>
+      <div class="faq-item">
+        <div class="faq-question">اکانت پریمیوم یعنی چی؟ <i class="fas fa-chevron-down"></i></div>
+        <div class="faq-answer">اکانت رسمی ماینکرفت که میتونی وارد سرورهای آنلاین بشی، اسکین آپلود کنی و اسمت تغییر بدی.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">چقدر طول میکشه اکانت رو تحویل بگیرم؟ <i class="fas fa-chevron-down"></i></div>
+        <div class="faq-answer">بلافاصله بعد از پرداخت، اطلاعات اکانت به ایمیل یا پنل کاربریت ارسال میشه.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question">گارانتی داره؟ <i class="fas fa-chevron-down"></i></div>
+        <div class="faq-answer">بله، تا ۷ روز ضمانت تعویض داریم. کافیه با پشتیبانی تماس بگیری.</div>
+      </div>
+    </div>
+
+    <!-- نظرات مشتریان -->
+    <h2 class="section-title">⭐ نظرات مشتریان</h2>
+    <div class="testimonials">
+      <div class="testimonial-card">
+        <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+        <p>"واقعاً سریع بود، کمتر از ۱ دقیقه بعد پرداخت اکانت اومد. ممنون از mozgol!"</p>
+        <strong>- امیر از تهران</strong>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+        <p>"پشتیبانی عالی داشت، نصف شب جواب دادن. حرف نداره این فروشگاه."</p>
+        <strong>- سارا از مشهد</strong>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></div>
+        <p>"قیمتاش از همه جا مناسب تره. دوباره میخرم حتماً."</p>
+        <strong>- علی از شیراز</strong>
+      </div>
+    </div>
+  </main>
+
+  <footer id="contact">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h3><i class="fas fa-crown"></i> Mozgol.shop</h3>
+          <p>فروشگاه رسمی اکانت پریمیوم ماینکرفت با نماد اعتماد.</p>
+        </div>
+        <div class="footer-col">
+          <h4>دسترسی سریع</h4>
+          <p><i class="fas fa-angle-left"></i> محصولات</p>
+          <p><i class="fas fa-angle-left"></i> قوانین</p>
+          <p><i class="fas fa-angle-left"></i> وبلاگ</p>
+        </div>
+        <div class="footer-col">
+          <h4>ارتباط با ما</h4>
+          <p><i class="fab fa-telegram"></i> Mozgol_Support@</p>
+          <p><i class="fab fa-discord"></i> discord.gg/mozgol</p>
+          <p><i class="fas fa-envelope"></i> info@mozgol.shop.ir</p>
+        </div>
+      </div>
+      <p style="text-align:center; margin-top:30px; color:#b7e778;">© ۲۰۲۵ تمام حقوق برای Mozgol.shop محفوظ است.</p>
+    </div>
+  </footer>
+
+  <script>
+    // تایمر تخفیف
+    function startTimer(duration, display) {
+      let timer = duration, minutes, seconds;
+      setInterval(() => {
+        minutes = parseInt(timer / 60, 10);
+        seconds = parseInt(timer % 60, 10);
+        display.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+        if (--timer < 0) timer = duration;
+      }, 1000);
+    }
+    window.onload = () => {
+      const display = document.querySelector('#countdown');
+      if (display) startTimer(2 * 60 * 60 + 14 * 60 + 38, display); // 2h14m38s
+    };
+
+    // FAQ accordion
+    document.querySelectorAll('.faq-item').forEach(item => {
+      item.addEventListener('click', () => {
+        item.classList.toggle('active');
+      });
+    });
+
+    // دکمه خرید
+    document.querySelectorAll('.buy-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        const name = e.target.closest('.product-card')?.querySelector('h3')?.innerText || 'محصول';
+        alert(`✅ ${name} به سبد خرید اضافه شد!`);
+      });
+    });
+
+    document.querySelector('.cart-btn').addEventListener('click', (e) => {
+      e.preventDefault();
+      alert('🛒 سبد خرید شما آماده نمایش است.');
+    });
+  </script>
+</body>
+  </html>
